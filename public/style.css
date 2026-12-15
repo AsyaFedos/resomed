@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #333;
+}
+
+.site-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-img {
+  width: 100%;
+  display: block;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.menu-row a {
+  text-decoration: none;
+  color: #555;
+  font-size: 15px;
+}
+
+.menu-row a:hover {
+  color: #00843d;
+}
+
+.content {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.content img {
+  max-width: 100%;
+}
+.complaint-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.complaint-page h1 {
+  color: #00843d;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.notice {
+  background: #fdf2f2;
+  border-left: 4px solid #d32f2f;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 28px;
+}
+
+.complaint-page h2 {
+  color: #00843d;
+  font-size: 18px;
+  margin: 28px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.complaint-page h2 span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #00843d;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.field {
+  flex: 1;
+  min-width: 220px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd8d3;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #00843d;
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#complaintForm button[type="submit"] {
+  background: #00843d;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#complaintForm button[type="submit"]:hover {
+  background: #006b31;
+}
+
+#registerForm button[type="submit"] {
+  background: #00843d;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#registerForm button[type="submit"]:hover {
+  background: #006b31;
+}
