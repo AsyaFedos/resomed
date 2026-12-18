@@ -162,3 +162,46 @@ body {
 #registerForm button[type="submit"]:hover {
   background: #006b31;
 }
+
+#complaintsTable,
+#clientsTable {
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+#complaintsTable table,
+#clientsTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#complaintsTable th,
+#clientsTable th,
+#complaintsTable td,
+#clientsTable td {
+  border: 1px solid #cfd8d3;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+#complaintsTable th,
+#clientsTable th {
+  background: #f0f7f3;
+  color: #00843d;
+  font-weight: bold;
+}
+
+#logoutBtn {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#logoutBtn:hover {
+  background: #b71c1c;
+}

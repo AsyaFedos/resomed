@@ -1,185 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Подать жалобу — РЕСО-Мед</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Подать жалобу — РЕСО-Мед</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <img src="header.png" alt="Шапка РЕСО-Мед" class="header-img" />
+      <nav class="menu-row">
+        <a href="index.html">Как оформить полис</a>
+        <a href="#">Онлайн заявка на полис</a>
+        <a href="#">Скачать выписку о полисе</a>
+        <a href="#">Направить обращение</a>
+        <a href="complaint.html">Подать жалобу</a>
+        <a href="admin.html">Админ-панель</a>
+      </nav>
+    </header>
 
-<header class="site-header">
-  <img src="header.png" alt="Шапка РЕСО-Мед" class="header-img">
-  <nav class="menu-row">
-    <a href="index.html">Как оформить полис</a>
-    <a href="#">Онлайн заявка на полис</a>
-    <a href="#">Скачать выписку о полисе</a>
-    <a href="#">Направить обращение</a>
-    <a href="complaint.html">Подать жалобу</a>
-  </nav>
-</header>
+    <main class="complaint-page">
+      <h1>Подать жалобу</h1>
 
-<main class="complaint-page">
-  <h1>Подать жалобу</h1>
-
-  <div class="notice">
-    Обращения рассматриваются в соответствии с Федеральным законом № 59-ФЗ «О порядке рассмотрения обращений граждан» — до 30 календарных дней с момента регистрации. Анонимные обращения не рассматриваются.
-  </div>
-
-  <form id="complaintForm">
-    <h2><span>1</span> Данные заявителя</h2>
-
-    <div class="row">
-      <div class="field">
-        <label>Фамилия *</label>
-        <input name="lastName" required>
+      <div class="notice">
+        Обращения рассматриваются в соответствии с Федеральным законом № 59-ФЗ
+        «О порядке рассмотрения обращений граждан» — до 30 календарных дней с
+        момента регистрации. Анонимные обращения не рассматриваются.
       </div>
-      <div class="field">
-        <label>Имя *</label>
-        <input name="firstName" required>
-      </div>
-      <div class="field">
-        <label>Отчество</label>
-        <input name="middleName">
-      </div>
-    </div>
 
-    <div class="row">
-      <div class="field">
-        <label>Телефон *</label>
-        <input name="phone" required>
-      </div>
-      <div class="field">
-        <label>Электронная почта *</label>
-        <input name="email" type="email" required>
-      </div>
-      <div class="field">
-        <label>Полис ОМС (серия и номер) *</label>
-        <input name="policy" id="policy" required>
-      </div>
-    </div>
+      <form id="complaintForm">
+        <h2><span>1</span> Данные заявителя</h2>
 
-    <div class="row">
-      <div class="field">
-        <label>Субъект РФ *</label>
-        <select name="region" required>
-          <option value="">— выберите регион —</option>
-          <option>Пермский край</option>
-          <option>Московская область</option>
-          <option>Москва</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Адрес регистрации</label>
-        <input name="address">
-      </div>
-    </div>
+        <div class="row">
+          <div class="field">
+            <label>Фамилия *</label>
+            <input name="lastName" required />
+          </div>
+          <div class="field">
+            <label>Имя *</label>
+            <input name="firstName" required />
+          </div>
+          <div class="field">
+            <label>Отчество</label>
+            <input name="middleName" />
+          </div>
+        </div>
 
-    <h2><span>2</span> Медицинская организация и врач</h2>
+        <div class="row">
+          <div class="field">
+            <label>Телефон *</label>
+            <input name="phone" required />
+          </div>
+          <div class="field">
+            <label>Электронная почта *</label>
+            <input name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label>Полис ОМС (серия и номер) *</label>
+            <input name="policy" id="policy" required />
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="field">
-        <label>Медицинская организация *</label>
-        <input name="org" required>
-      </div>
-      <div class="field">
-        <label>ФИО врача (при наличии)</label>
-        <input name="doctor">
-      </div>
-    </div>
+        <div class="row">
+          <div class="field">
+            <label>Субъект РФ *</label>
+            <select name="region" required>
+              <option value="">— выберите регион —</option>
+              <option>Пермский край</option>
+              <option>Московская область</option>
+              <option>Москва</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Адрес регистрации</label>
+            <input name="address" />
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="field">
-        <label>Дата приёма / события *</label>
-        <input name="date" type="date" required>
-      </div>
-      <div class="field">
-        <label>Вид помощи *</label>
-        <select name="helpType" required>
-          <option value="">— выберите —</option>
-          <option>Амбулаторная (поликлиника)</option>
-          <option>Стационарная</option>
-          <option>Скорая помощь</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Категория обращения *</label>
-        <select name="category" required>
-          <option value="">— выберите —</option>
-          <option>Качество медицинской помощи</option>
-          <option>Отказ в оказании помощи</option>
-          <option>Этика и деонтология</option>
-          <option>Другое</option>
-        </select>
-      </div>
-    </div>
+        <h2><span>2</span> Медицинская организация и врач</h2>
 
-    <h2><span>3</span> Суть обращения</h2>
+        <div class="row">
+          <div class="field">
+            <label>Медицинская организация *</label>
+            <input name="org" required />
+          </div>
+          <div class="field">
+            <label>ФИО врача (при наличии)</label>
+            <input name="doctor" />
+          </div>
+        </div>
 
-    <div class="field">
-      <label>Опишите ситуацию *</label>
-      <textarea name="description" required placeholder="Опишите факты: что произошло, в какой день, кто присутствовал, какие ваши права, по вашему мнению, были нарушены."></textarea>
-    </div>
+        <div class="row">
+          <div class="field">
+            <label>Дата приёма / события *</label>
+            <input name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label>Вид помощи *</label>
+            <select name="helpType" required>
+              <option value="">— выберите —</option>
+              <option>Амбулаторная (поликлиника)</option>
+              <option>Стационарная</option>
+              <option>Скорая помощь</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Категория обращения *</label>
+            <select name="category" required>
+              <option value="">— выберите —</option>
+              <option>Качество медицинской помощи</option>
+              <option>Отказ в оказании помощи</option>
+              <option>Этика и деонтология</option>
+              <option>Другое</option>
+            </select>
+          </div>
+        </div>
 
-    <button type="submit">Отправить обращение</button>
-  </form>
-</main>
+        <h2><span>3</span> Суть обращения</h2>
 
-<script>
-document.getElementById('policy').addEventListener('blur', async function () {
-  const policy = this.value.trim();
-  if (!policy) return;
+        <div class="field">
+          <label>Опишите ситуацию *</label>
+          <textarea
+            name="description"
+            required
+            placeholder="Опишите факты: что произошло, в какой день, кто присутствовал, какие ваши права, по вашему мнению, были нарушены."
+          ></textarea>
+        </div>
 
-  try {
-    const res = await fetch('/api/check-policy?policy=' + encodeURIComponent(policy));
-    const data = await res.json();
+        <button type="submit">Отправить обращение</button>
+      </form>
+    </main>
 
-    if (!data.registered) {
-      alert('Вы не зарегистрированы в нашей страховой компании. Переходим на форму регистрации.');
-      window.location.href = 'register.html';
-      return;
-    }
+    <script>
+      document
+        .getElementById("policy")
+        .addEventListener("blur", async function () {
+          const policy = this.value.trim();
+          if (!policy) return;
 
-    const c = data.client;
-    document.querySelector('[name="lastName"]').value = c.last_name || '';
-    document.querySelector('[name="firstName"]').value = c.first_name || '';
-    document.querySelector('[name="middleName"]').value = c.middle_name || '';
-    document.querySelector('[name="phone"]').value = c.phone || '';
-    document.querySelector('[name="email"]').value = c.email || '';
-  } catch (err) {
-    console.error(err);
-    alert('Ошибка проверки полиса. Попробуйте позже.');
-  }
-});
+          try {
+            const res = await fetch(
+              "/api/check-policy?policy=" + encodeURIComponent(policy),
+            );
+            const data = await res.json();
 
-document.getElementById('complaintForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
+            if (!data.registered) {
+              alert(
+                "Вы не зарегистрированы в нашей страховой компании. Переходим на форму регистрации.",
+              );
+              window.location.href = "register.html";
+              return;
+            }
 
-  const formData = new FormData(this);
-  const body = Object.fromEntries(formData.entries());
+            const c = data.client;
+            document.querySelector('[name="lastName"]').value =
+              c.last_name || "";
+            document.querySelector('[name="firstName"]').value =
+              c.first_name || "";
+            document.querySelector('[name="middleName"]').value =
+              c.middle_name || "";
+            document.querySelector('[name="phone"]').value = c.phone || "";
+            document.querySelector('[name="email"]').value = c.email || "";
+          } catch (err) {
+            console.error(err);
+            alert("Ошибка проверки полиса. Попробуйте позже.");
+          }
+        });
 
-  try {
-    const res = await fetch('/api/complaints', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+      document
+        .getElementById("complaintForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
 
-    const data = await res.json();
+          const formData = new FormData(this);
+          const body = Object.fromEntries(formData.entries());
 
-    if (data.ok) {
-      alert('Обращение успешно отправлено!');
-      this.reset();
-    } else if (data.error === 'not_registered') {
-      alert('Вы не зарегистрированы в нашей страховой компании. Переходим на форму регистрации.');
-      window.location.href = 'register.html';
-    } else {
-      alert('Ошибка при отправке. Попробуйте позже.');
-    }
-  } catch (err) {
-    console.error(err);
-    alert('Ошибка соединения с сервером.');
-  }
-});
-</script>
-</body>
+          try {
+            const res = await fetch("/api/complaints", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            });
+
+            const data = await res.json();
+
+            if (data.ok) {
+              alert("Обращение успешно отправлено!");
+              this.reset();
+            } else if (data.error === "not_registered") {
+              alert(
+                "Вы не зарегистрированы в нашей страховой компании. Переходим на форму регистрации.",
+              );
+              window.location.href = "register.html";
+            } else {
+              alert("Ошибка при отправке. Попробуйте позже.");
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Ошибка соединения с сервером.");
+          }
+        });
+    </script>
+  </body>
 </html>

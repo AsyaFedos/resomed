@@ -1,105 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Регистрация клиента — РЕСО-Мед</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Регистрация клиента — РЕСО-Мед</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <img src="header.png" alt="Шапка РЕСО-Мед" class="header-img" />
+      <nav class="menu-row">
+        <a href="index.html">Как оформить полис</a>
+        <a href="#">Онлайн заявка на полис</a>
+        <a href="#">Скачать выписку о полисе</a>
+        <a href="#">Направить обращение</a>
+        <a href="complaint.html">Подать жалобу</a>
+        <a href="admin.html">Админ-панель</a>
+      </nav>
+    </header>
 
-<header class="site-header">
-  <img src="header.png" alt="Шапка РЕСО-Мед" class="header-img">
-  <nav class="menu-row">
-    <a href="index.html">Как оформить полис</a>
-    <a href="#">Онлайн заявка на полис</a>
-    <a href="#">Скачать выписку о полисе</a>
-    <a href="#">Направить обращение</a>
-    <a href="complaint.html">Подать жалобу</a>
-  </nav>
-</header>
+    <main class="complaint-page">
+      <h1>Регистрация нового клиента</h1>
 
-<main class="complaint-page">
-  <h1>Регистрация нового клиента</h1>
+      <form id="registerForm">
+        <div class="row">
+          <div class="field">
+            <label>Фамилия *</label>
+            <input name="lastName" required />
+          </div>
+          <div class="field">
+            <label>Имя *</label>
+            <input name="firstName" required />
+          </div>
+          <div class="field">
+            <label>Отчество</label>
+            <input name="middleName" />
+          </div>
+        </div>
 
-  <form id="registerForm">
-    <div class="row">
-      <div class="field">
-        <label>Фамилия *</label>
-        <input name="lastName" required>
-      </div>
-      <div class="field">
-        <label>Имя *</label>
-        <input name="firstName" required>
-      </div>
-      <div class="field">
-        <label>Отчество</label>
-        <input name="middleName">
-      </div>
-    </div>
+        <div class="row">
+          <div class="field">
+            <label>Телефон *</label>
+            <input name="phone" required />
+          </div>
+          <div class="field">
+            <label>Электронная почта *</label>
+            <input name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label>Полис ОМС (серия и номер) *</label>
+            <input name="policy" required />
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="field">
-        <label>Телефон *</label>
-        <input name="phone" required>
-      </div>
-      <div class="field">
-        <label>Электронная почта *</label>
-        <input name="email" type="email" required>
-      </div>
-      <div class="field">
-        <label>Полис ОМС (серия и номер) *</label>
-        <input name="policy" required>
-      </div>
-    </div>
+        <div class="row">
+          <div class="field">
+            <label>Субъект РФ *</label>
+            <select name="region" required>
+              <option value="">— выберите регион —</option>
+              <option>Пермский край</option>
+              <option>Московская область</option>
+              <option>Москва</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Адрес регистрации</label>
+            <input name="address" />
+          </div>
+        </div>
 
-    <div class="row">
-      <div class="field">
-        <label>Субъект РФ *</label>
-        <select name="region" required>
-          <option value="">— выберите регион —</option>
-          <option>Пермский край</option>
-          <option>Московская область</option>
-          <option>Москва</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Адрес регистрации</label>
-        <input name="address">
-      </div>
-    </div>
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+    </main>
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
 
-    <button type="submit">Зарегистрироваться</button>
-  </form>
-</main>
-<script>
-document.getElementById('registerForm').addEventListener('submit', async function (e) {
-  e.preventDefault();
+          const formData = new FormData(this);
+          const body = Object.fromEntries(formData.entries());
 
-  const formData = new FormData(this);
-  const body = Object.fromEntries(formData.entries());
+          try {
+            const res = await fetch("/api/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            });
 
-  try {
-    const res = await fetch('/api/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+            const data = await res.json();
 
-    const data = await res.json();
-
-    if (data.ok) {
-      alert('Регистрация успешна! Теперь вы можете подать жалобу.');
-      window.location.href = 'complaint.html';
-    } else if (data.error === 'already_registered') {
-      alert('Клиент с таким полисом уже зарегистрирован.');
-    } else {
-      alert('Ошибка при регистрации. Попробуйте позже.');
-    }
-  } catch (err) {
-    console.error(err);
-    alert('Ошибка соединения с сервером.');
-  }
-});
-</script>
-</body>
+            if (data.ok) {
+              alert("Регистрация успешна! Теперь вы можете подать жалобу.");
+              window.location.href = "complaint.html";
+            } else if (data.error === "already_registered") {
+              alert("Клиент с таким полисом уже зарегистрирован.");
+            } else {
+              alert("Ошибка при регистрации. Попробуйте позже.");
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Ошибка соединения с сервером.");
+          }
+        });
+    </script>
+  </body>
 </html>

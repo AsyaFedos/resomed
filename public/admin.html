@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Админ-панель — РЕСО-Мед</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <img src="header.png" alt="Шапка РЕСО-Мед" class="header-img">
+  <nav class="menu-row">
+    <a href="index.html">Как оформить полис</a>
+    <a href="#">Онлайн заявка на полис</a>
+    <a href="#">Скачать выписку о полисе</a>
+    <a href="#">Направить обращение</a>
+    <a href="complaint.html">Подать жалобу</a>
+    <a href="register.html">Регистрация</a>
+    <a href="admin.html">Админ-панель</a>
+  </nav>
+</header>
+
+<main class="complaint-page">
+  <h1>Админ-панель</h1>
+
+  <div id="loginBlock">
+    <form id="loginForm">
+      <div class="row">
+        <div class="field">
+          <label>Логин</label>
+          <input name="login" required>
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input name="password" type="password" required>
+        </div>
+      </div>
+      <button type="submit">Войти</button>
+    </form>
+  </div>
+
+  <div id="panelBlock" style="display: none;">
+    <h2><span>1</span> Обращения клиентов</h2>
+    <div id="complaintsTable"></div>
+
+    <h2><span>2</span> Зарегистрированные клиенты</h2>
+    <div id="clientsTable"></div>
+
+    <button id="logoutBtn">Выйти</button>
+  </div>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+  const body = Object.fromEntries(formData.entries());
+
+  try {
+    const res = await fetch("/api/admin-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+      document.getElementById("loginBlock").style.display = "none";
+      document.getElementById("panelBlock").style.display = "block";
+      loadTables();
+    } else {
+      alert("Неверный логин или пароль");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Ошибка соединения с сервером.");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", function () {
+  location.reload();
+});
+
+async function loadTables() {
+  try {
+    const res = await fetch("/api/admin-data");
+    const data = await res.json();
+
+    renderTable("complaintsTable", data.complaints);
+    renderTable("clientsTable", data.clients);
+  } catch (err) {
+    console.error(err);
+    alert("Ошибка загрузки данных.");
+  }
+}
+
+function renderTable(containerId, rows) {
+  if (!rows || rows.length === 0) {
+    document.getElementById(containerId).innerHTML = "<p>Нет данных</p>";
+    return;
+  }
+
+  const columns = Object.keys(rows[0]);
+  let html = "<table><thead><tr>";
+  columns.forEach(col => html += `<th>${col}</th>`);
+  html += "</tr></thead><tbody>";
+
+  rows.forEach(row => {
+    html += "<tr>";
+    columns.forEach(col => html += `<td>${row[col] ?? ""}</td>`);
+    html += "</tr>";
+  });
+
+  html += "</tbody></table>";
+  document.getElementById(containerId).innerHTML = html;
+}
+</script>
+</body>
+</html>
